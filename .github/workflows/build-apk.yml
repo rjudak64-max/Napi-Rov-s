@@ -23,14 +23,13 @@ jobs:
       - name: ZIP kibontása
         run: |
           unzip -o Napi_Rovas_Android_v2.zip -d project
-          cd project
 
       - name: Android SDK
         uses: android-actions/setup-android@v3
 
       - name: APK készítése
         run: |
-          cd project
+          cd project/Napi_Rovas_Android
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           gradle :app:assembleDebug
 
@@ -38,4 +37,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Napi-Rovas-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/Napi_Rovas_Android/app/build/outputs/apk/debug/app-debug.apk
