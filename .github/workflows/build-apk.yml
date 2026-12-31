@@ -21,13 +21,24 @@ jobs:
           java-version: '17'
 
       - name: ZIP kibontása
-        run: |
-          unzip -o Napi_Rovas_Android_v2.zip -d project
+        run: unzip -o Napi_Rovas_Android_v2.zip -d project
 
-      - name: Android SDK
+      - name: Android SDK beállítása
         uses: android-actions/setup-android@v3
+
+      - name: Android SDK licencek elfogadása
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: APK készítése
         run: |
           cd project/Napi_Rovas_Android
-          sdkmanager "platforms;andro
+          gradle :app:assembleDebug
+
+      - name: APK mentése
+        uses: actions/upload-artifact@v4
+        with:
+          name: Napi-Rovas-APK
+          path: project/Napi_Rovas_Android/app/build/outputs/apk/debug/*.apk
